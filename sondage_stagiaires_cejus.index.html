@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sondage Stagiaires – CEJUS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #1B5FA8;
+    --bleu-clair: #2E7DD1;
+    --bleu-pale: #E8F1FB;
+    --or: #F0A500;
+    --or-clair: #FFF3D6;
+    --gris: #4A4A4A;
+    --gris-clair: #F7F8FA;
+    --blanc: #FFFFFF;
+    --ombre: 0 4px 20px rgba(27,95,168,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: linear-gradient(135deg, #E8F1FB 0%, #F7F8FA 50%, #FFF3D6 100%);
+    min-height: 100vh;
+    color: var(--gris);
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--blanc);
+    border-radius: 16px;
+    padding: 28px 32px 20px;
+    box-shadow: var(--ombre);
+    margin-bottom: 10px;
+    border-top: 6px solid var(--bleu);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .header img {
+    width: 90px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--bleu);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .header-text p {
+    font-size: 0.88rem;
+    color: #888;
+    font-style: italic;
+  }
+
+  .barre-or {
+    height: 4px;
+    background: linear-gradient(90deg, var(--or), #F5C842, var(--or));
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 24px;
+  }
+
+  /* INTRO CARD */
+  .intro-card {
+    background: var(--bleu);
+    color: var(--blanc);
+    border-radius: 14px;
+    padding: 20px 28px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-card::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .intro-card p {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    opacity: 0.95;
+  }
+
+  .intro-card strong { color: #FFD166; }
+
+  /* SECTION */
+  .section {
+    background: var(--blanc);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--ombre);
+    border-left: 5px solid var(--bleu);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .section.or { border-left-color: var(--or); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.10s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.20s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--bleu);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section.or .section-title { color: #B07800; }
+
+  .section-num {
+    background: var(--bleu);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Source Sans 3', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .section.or .section-num { background: var(--or); color: #3A2000; }
+
+  /* CHAMPS */
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--bleu);
+    margin-bottom: 6px;
+  }
+
+  .section.or label { color: #8B6000; }
+
+  input[type="text"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #D0DFF4;
+    border-radius: 8px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    color: var(--gris);
+    background: var(--gris-clair);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--bleu-clair);
+    box-shadow: 0 0 0 3px rgba(46,125,209,0.12);
+    background: var(--blanc);
+  }
+
+  textarea { min-height: 90px; resize: vertical; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ECHELLE */
+  .echelle-label {
+    font-size: 0.82rem;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .echelle {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .echelle input[type="radio"] { display: none; }
+
+  .echelle label {
+    width: 42px; height: 42px;
+    border: 2px solid #D0DFF4;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--gris);
+    background: var(--gris-clair);
+    transition: all 0.15s;
+    margin: 0;
+  }
+
+  .echelle input[type="radio"]:checked + label {
+    background: var(--bleu);
+    border-color: var(--bleu);
+    color: white;
+    box-shadow: 0 2px 8px rgba(27,95,168,0.25);
+  }
+
+  /* CHECKBOXES */
+  .check-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 18px; height: 18px;
+    margin-top: 2px;
+    accent-color: var(--bleu);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .check-item span {
+    font-size: 0.88rem;
+    color: var(--gris);
+    line-height: 1.4;
+  }
+
+  /* RADIO BUTTONS */
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .radio-item input[type="radio"] {
+    width: 18px; height: 18px;
+    accent-color: var(--bleu);
+    cursor: pointer;
+  }
+
+  .radio-item span { font-size: 0.88rem; color: var(--gris); }
+
+  /* OBLIGATOIRE */
+  .req { color: #E03E3E; margin-left: 2px; }
+
+  /* HINT */
+  .hint {
+    font-size: 0.78rem;
+    color: #AAA;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* BOUTON SUBMIT */
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(27,95,168,0.25);
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(27,95,168,0.35);
+  }
+
+  /* SUCCESS */
+  .success {
+    display: none;
+    background: var(--blanc);
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+    box-shadow: var(--ombre);
+    border-top: 6px solid var(--or);
+  }
+
+  .success.show { display: block; }
+
+  .success .icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+
+  .success h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--bleu);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .success p { color: #888; font-size: 0.92rem; }
+
+  .footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #AABBD4;
+    margin-top: 30px;
+  }
+
+  @media (max-width: 500px) {
+    .header { flex-direction: column; text-align: center; padding: 20px; }
+    .row2 { grid-template-columns: 1fr; }
+    .section { padding: 20px 18px; }
+    .echelle label { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="data:image/png;base64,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" alt="Logo CEJUS">
+    <div class="header-text">
+      <h1>Sondage de fin de stage</h1>
+      <p>Clinique d'Expertise Juridique et Sociale — Lomé, Togo</p>
+    </div>
+  </div>
+  <div class="barre-or"></div>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <p>Ce questionnaire a pour objectif de <strong>capitaliser vos expériences</strong>, de recueillir vos <strong>leçons apprises</strong> et vos <strong>recommandations</strong> afin d'améliorer continuellement nos programmes de stage. Vos réponses sont précieuses et confidentielles. Merci de votre contribution !</p>
+  </div>
+
+  <form id="sondageForm" action="https://formspree.io/f/maqkvgln" method="POST">
+    <input type="hidden" name="_replyto" value="prosperkagnivi128@gmail.com">
+    <input type="hidden" name="_subject" value="Nouvelle réponse – Sondage stagiaires CEJUS">
+
+    <!-- SECTION 1 : INFORMATIONS GÉNÉRALES -->
+    <div class="section">
+      <div class="section-title">
+        <span class="section-num">1</span>
+        Informations générales
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Prénom & Nom <span class="req">*</span></label>
+          <input type="text" placeholder="Votre nom complet" required>
+        </div>
+        <div class="field">
+          <label>Établissement / Université <span class="req">*</span></label>
+          <input type="text" placeholder="Ex. Université de Lomé" required>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Niveau d'études</label>
+          <select>
+            <option value="">— Sélectionner —</option>
+            <option>Licence 2</option>
+            <option>Licence 3</option>
+            <option>Master 1</option>
+            <option>Master 2</option>
+            <option>Doctorat</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Filière / Domaine</label>
+          <input type="text" placeholder="Ex. Droit public, Sciences politiques…">
+        </div>
+      </div>
+
+      <div class="field">
+          <label>Durée du stage</label>
+          <select>
+            <option value="">— Sélectionner —</option>
+            <option>1 mois</option>
+            <option>2 mois</option>
+            <option>3 mois</option>
+            <option>Plus de 3 mois</option>
+          </select>
+        </div>
+    </div>
+
+    <!-- SECTION 2 : BILAN ET APPRENTISSAGES -->
+    <div class="section">
+      <div class="section-title">
+        <span class="section-num">2</span>
+        Bilan et leçons apprises
+      </div>
+
+      <div class="field">
+        <label>Quelles sont les principales compétences acquises ou renforcées pendant votre stage ? <span class="req">*</span></label>
+        <textarea placeholder="Ex. Rédaction juridique, recherche documentaire, travail en équipe, gestion de projets…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Quels aspects du stage ont le mieux correspondu à vos attentes ?</label>
+        <textarea placeholder="Décrivez les points forts de votre expérience à la CEJUS…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Y a-t-il eu des moments difficiles ou des défis rencontrés ? Si oui, lesquels ?</label>
+        <textarea placeholder="Difficultés d'adaptation, manque de ressources, charge de travail…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>La supervision et l'encadrement ont-ils été satisfaisants ? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="encadrement" value="Très satisfaisants"><span>Très satisfaisants</span></label>
+          <label class="radio-item"><input type="radio" name="encadrement" value="Satisfaisants"><span>Satisfaisants</span></label>
+          <label class="radio-item"><input type="radio" name="encadrement" value="Moyennement satisfaisants"><span>Moyennement satisfaisants</span></label>
+          <label class="radio-item"><input type="radio" name="encadrement" value="Peu satisfaisants"><span>Peu satisfaisants</span></label>
+          <label class="radio-item"><input type="radio" name="encadrement" value="Pas du tout satisfaisants"><span>Pas du tout satisfaisants</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : ÉVALUATION GLOBALE -->
+    <div class="section">
+      <div class="section-title">
+        <span class="section-num">3</span>
+        Évaluation globale du stage
+      </div>
+
+      <div class="field">
+        <label>Comment évaluez-vous globalement votre expérience à la CEJUS ? <span class="req">*</span></label>
+        <div class="echelle">
+          <input type="radio" name="eval_global" id="eg1" value="1"><label for="eg1">1</label>
+          <input type="radio" name="eval_global" id="eg2" value="2"><label for="eg2">2</label>
+          <input type="radio" name="eval_global" id="eg3" value="3"><label for="eg3">3</label>
+          <input type="radio" name="eval_global" id="eg4" value="4"><label for="eg4">4</label>
+          <input type="radio" name="eval_global" id="eg5" value="5"><label for="eg5">5</label>
+          <input type="radio" name="eval_global" id="eg6" value="6"><label for="eg6">6</label>
+          <input type="radio" name="eval_global" id="eg7" value="7"><label for="eg7">7</label>
+          <input type="radio" name="eval_global" id="eg8" value="8"><label for="eg8">8</label>
+          <input type="radio" name="eval_global" id="eg9" value="9"><label for="eg9">9</label>
+          <input type="radio" name="eval_global" id="eg10" value="10"><label for="eg10">10</label>
+        </div>
+        <div class="echelle-label"><span>Très décevant</span><span>Excellent</span></div>
+      </div>
+
+      <div class="field">
+        <label>Recommanderiez-vous un stage à la CEJUS à un·e ami·e ou collègue ? <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="recommande" value="Oui, absolument"><span>Oui, absolument</span></label>
+          <label class="radio-item"><input type="radio" name="recommande" value="Probablement oui"><span>Probablement oui</span></label>
+          <label class="radio-item"><input type="radio" name="recommande" value="Je ne sais pas"><span>Je ne sais pas</span></label>
+          <label class="radio-item"><input type="radio" name="recommande" value="Probablement non"><span>Probablement non</span></label>
+          <label class="radio-item"><input type="radio" name="recommande" value="Non"><span>Non</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ce stage a-t-il contribué à votre orientation professionnelle ?</label>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="orientation" value="Oui, beaucoup"><span>Oui, beaucoup</span></label>
+          <label class="radio-item"><input type="radio" name="orientation" value="Un peu"><span>Un peu</span></label>
+          <label class="radio-item"><input type="radio" name="orientation" value="Pas vraiment"><span>Pas vraiment</span></label>
+          <label class="radio-item"><input type="radio" name="orientation" value="Non"><span>Non</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 : RECOMMANDATIONS ET CHOSES À CHANGER -->
+    <div class="section or">
+      <div class="section-title">
+        <span class="section-num">4</span>
+        Recommandations & Choses à améliorer
+      </div>
+
+      <div class="field">
+        <label>Quels aspects du programme de stage devraient être améliorés ou modifiés ? <span class="req">*</span></label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" value="Accueil et intégration"><span>Accueil et intégration des stagiaires</span></label>
+          <label class="check-item"><input type="checkbox" value="Encadrement"><span>Qualité de l'encadrement et du suivi</span></label>
+          <label class="check-item"><input type="checkbox" value="Missions confiées"><span>Diversité et pertinence des missions confiées</span></label>
+          <label class="check-item"><input type="checkbox" value="Ressources matérielles"><span>Accès aux ressources matérielles (ordinateurs, documents…)</span></label>
+          <label class="check-item"><input type="checkbox" value="Formation complémentaire"><span>Formations complémentaires intégrées au stage</span></label>
+          <label class="check-item"><input type="checkbox" value="Communication interne"><span>Communication interne et circulation de l'information</span></label>
+          <label class="check-item"><input type="checkbox" value="Evaluation du stagiaire"><span>Mécanismes d'évaluation du stagiaire</span></label>
+          <label class="check-item"><input type="checkbox" value="Attestation"><span>Délivrance des attestations et documents de fin de stage</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Avez-vous des recommandations spécifiques à formuler à l'équipe de la CEJUS ?</label>
+        <textarea placeholder="Proposez des améliorations concrètes, des idées ou des suggestions pour les prochains stagiaires…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Y a-t-il quelque chose que vous auriez aimé apprendre ou faire et qui n'était pas au programme ?</label>
+        <textarea placeholder="Thèmes, activités, formations souhaitées…"></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 5 : CAPITALISATION -->
+    <div class="section or">
+      <div class="section-title">
+        <span class="section-num">5</span>
+        Capitalisation et perspectives
+      </div>
+
+      <div class="field">
+        <label>Quelle est la leçon la plus importante que vous retenez de ce stage ? <span class="req">*</span></label>
+        <textarea placeholder="Une phrase clé, une conviction, une valeur, une compétence…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Comment envisagez-vous d'appliquer ce que vous avez appris dans votre futur professionnel ?</label>
+        <textarea placeholder="Liens avec votre projet professionnel ou académique…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Souhaiteriez-vous rester en lien avec la CEJUS après votre stage ?</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" value="Rejoindre le réseau alumni"><span>Rejoindre le réseau des anciens stagiaires</span></label>
+          <label class="check-item"><input type="checkbox" value="Bénévolat"><span>Contribuer à des activités en bénévolat</span></label>
+          <label class="check-item"><input type="checkbox" value="Projets de recherche"><span>Participer à des projets de recherche</span></label>
+          <label class="check-item"><input type="checkbox" value="Informations et publications"><span>Recevoir les publications et actualités de la CEJUS</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Adresse e-mail (optionnel, si vous souhaitez être recontacté·e)</label>
+        <input type="email" placeholder="votre@email.com">
+        <p class="hint">Vos coordonnées ne seront utilisées qu'à votre demande et ne seront pas partagées.</p>
+      </div>
+
+      <div class="field">
+        <label>Un dernier mot, une anecdote ou un message pour l'équipe CEJUS ?</label>
+        <textarea placeholder="Partagez librement un souvenir marquant, un mot d'encouragement ou tout ce que vous souhaitez…"></textarea>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Soumettre mon évaluation →</button>
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success" id="successMsg">
+    <div class="icon">🎓</div>
+    <h2>Merci pour votre contribution !</h2>
+    <p>Votre évaluation a bien été enregistrée.<br>La CEJUS vous remercie sincèrement pour votre temps et vos précieuses remarques.</p>
+  </div>
+
+  <div class="footer">
+    <p>Clinique d'Expertise Juridique et Sociale (CEJUS) — Avenue Pya/Totsi, Lomé-Togo</p>
+    <p style="margin-top:4px;">cejustogo@gmail.com · www.cejustogo.org · Tél : +228 70159074 / 98186004</p>
+    <p style="margin-top:4px; color:#CDD9EB;">Pour que l'accès au droit et à la justice pour tous devienne davantage une réalité !</p>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('sondageForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.btn-submit');
+    btn.textContent = 'Envoi en cours…';
+    btn.disabled = true;
+
+    const data = new FormData(this);
+    try {
+      const res = await fetch('https://formspree.io/f/maqkvgln', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        this.style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Erreur — Réessayer';
+        btn.disabled = false;
+      }
+    } catch(err) {
+      btn.textContent = 'Erreur réseau — Réessayer';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
